@@ -2,6 +2,8 @@
 
 This repository packages an Olivetti faces PCA experiment into a small, repeatable project that can be run from the command line.
 
+It compares how different PCA dimensions affect face-recognition performance on the Olivetti faces dataset and saves plots, reports, and model artifacts for later review.
+
 ## What the project does
 
 - Loads the Olivetti faces dataset from `scikit-learn`
@@ -19,11 +21,17 @@ This repository packages an Olivetti faces PCA experiment into a small, repeatab
 
 ```text
 .
+├── assets/
+│   ├── accuracy_vs_components.png
+│   └── top_eigenfaces.png
+├── examples/
+│   └── summary_smoke.json
+├── notebooks/
+│   ├── olivetti_pca_exploration.ipynb
+│   └── olivetti_pca_variance_notes.ipynb
 ├── pca_face_recognition_project.py
 ├── requirements.txt
-└── notebooks/
-    ├── olivetti_pca_exploration.ipynb
-    └── olivetti_pca_variance_notes.ipynb
+└── README.md
 ```
 
 ## Requirements
@@ -67,6 +75,25 @@ Reduce grid-search cost:
 python pca_face_recognition_project.py --run-grid-search --grid-search-cv 3
 ```
 
+## Example results
+
+The repository includes a lightweight smoke-run summary in [examples/summary_smoke.json](examples/summary_smoke.json).
+
+From that sample run:
+
+- The dataset contains `400` images from `40` people.
+- Reaching `95%` cumulative explained variance required `110` principal components.
+- The best model in the small component sweep was `RBFSVM` at `20` components with `0.95` test accuracy.
+- The best detailed evaluation result was `LinearSVM` at `110` components with `0.975` test accuracy.
+
+### Accuracy vs. PCA components
+
+![Accuracy vs PCA components](assets/accuracy_vs_components.png)
+
+### Top eigenfaces
+
+![Top eigenfaces](assets/top_eigenfaces.png)
+
 ## Generated outputs
 
 The script writes generated files to `outputs/` by default:
@@ -83,4 +110,5 @@ These generated artifacts are intentionally ignored by Git.
 ## Notes
 
 - The notebooks in `notebooks/` are exploratory companions to the main script.
+- The committed `assets/` and `examples/` files are curated samples for GitHub display, not the full experiment output.
 - The repository does not commit caches, checkpoints, or generated experiment outputs.
